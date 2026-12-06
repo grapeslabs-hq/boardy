@@ -1,0 +1,18 @@
+{
+  "name": "boardy",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Boardy — a focused, self-hostable kanban workspace.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "test:api": "node test/api-smoke.mjs && node test/server.mjs",
+    "check": "node --check server/index.js && node --check server/files.js && node --check server/net.js && node --check server/passwords.js && node --check server/reset-password.js && node --check public/app.js && node --check public/landing.js && node --check extension/src/popup.js && node --check extension/build.mjs && node --check test/api-smoke.mjs && node --check test/server.mjs",
+    "build:extension": "node extension/build.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

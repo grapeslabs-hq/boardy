@@ -1,0 +1,16 @@
+services:
+  boardy:
+    build: .
+    image: boardy:local
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      # Boardy always listens on 8080 inside the container; PORT in .env picks the port on this machine.
+      PORT: "8080"
+    ports:
+      - "${PORT:-8080}:8080"
+    volumes:
+      - boardy-data:/data
+
+volumes:
+  boardy-data:
